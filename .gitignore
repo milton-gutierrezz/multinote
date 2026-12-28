@@ -1,0 +1,44 @@
+# Dependencias y compilaciones
+node_modules
+dist
+coverage
+*.tsbuildinfo
+src-tauri/target
+src-tauri/gen/schemas
+
+# Instaladores y paquetes
+*.exe
+!Programa/*.exe
+*.msi
+*.apk
+*.aab
+
+# Datos personales: notas, respaldos y exportaciones
+respaldos/
+notas-*.json
+Multinote *.json
+Multinote *.md
+
+# Claves y configuración local
+.env
+.env.*
+!.env.example
+*.local
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+keystore.properties
+key.properties
+local.properties
+
+# Editor y sistema
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.log
+*.tmp
+Thumbs.db
+desktop.ini
+.DS_Store

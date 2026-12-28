@@ -1,0 +1,179 @@
+/* Miniatura de grupo: las hojas de detrás asoman por arriba */
+.miniatura[data-group] .miniatura-sheet { box-shadow: var(--edge), 0 -5px 0 -2px color-mix(in oklab, var(--paper), #000 13%), 0 -9px 0 -4px color-mix(in oklab, var(--paper), #000 24%), var(--shadow-1); }
+.miniatura[data-group]:hover .miniatura-sheet, .miniatura[data-group]:focus-within .miniatura-sheet { box-shadow: var(--edge), 0 -5px 0 -2px color-mix(in oklab, var(--paper), #000 13%), 0 -9px 0 -4px color-mix(in oklab, var(--paper), #000 24%), var(--shadow-2); }
+.group-thumbs { position: relative; display: grid; height: 5rem; flex: none; margin-bottom: 4px; }
+.group-thumbs-empty { place-items: center; border: 1.5px dashed color-mix(in srgb, var(--paper-text) 34%, transparent); border-radius: 6px; font: 400 0.75rem/1 var(--font-ui); }
+/* El anillo de foco manda también sobre las hojas que asoman */
+.miniatura[data-group] .miniatura-sheet:has(.miniatura-open:focus-visible) { box-shadow: var(--focus); }
+/* Índice en la miniatura de un cuaderno */
+.group-index-list { grid-template-rows: repeat(3, 1fr); font-family: var(--font-ui); font-size: 0.75rem; }
+.group-index-list > span { display: flex; min-width: 0; align-items: center; gap: 8px; box-shadow: 0 1px color-mix(in srgb, var(--paper-text) 16%, transparent); }
+.group-index-list > span:last-child { box-shadow: none; }
+.group-index-list i { width: 0.75rem; flex: none; font-style: normal; font-variant-numeric: tabular-nums; text-align: right; opacity: .8; }
+.group-index-list b { overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.group-index-list .note-row-chip { box-shadow: 0 0 0 1px rgb(0 0 0 / .22); }
+.group-index-list .group-rest { padding-left: 1.25rem; opacity: .86; }
+
+/* Mapa: miniatura de una pizarra. Toma el color del texto de donde esté. */
+.mapa { display: block; }
+.mapa path:not([fill]) { fill: none; }
+.mapa-node { stroke: rgb(0 0 0 / .24); stroke-width: 3; }
+.mapa-frame { fill: currentColor; fill-opacity: .08; stroke: currentColor; stroke-opacity: .5; stroke-width: 5; }
+.mapa .mapa-link { stroke: currentColor; stroke-dasharray: 16 12; stroke-opacity: .7; stroke-width: 7; }
+.mapa .mapa-text { stroke: currentColor; stroke-linecap: round; stroke-opacity: .55; stroke-width: 9; }
+.mapa-view { fill: none; stroke: var(--accent); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.group-map { width: 100%; border-radius: 6px; background: color-mix(in srgb, var(--paper-text) 9%, transparent); }
+.mapa-box { position: absolute; z-index: 2; right: 14px; bottom: 26px; padding: 6px; border-radius: var(--radius-m); background: var(--glass); box-shadow: var(--edge), var(--shadow-2); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+.mapa-box .mapa { width: 176px; height: 112px; cursor: pointer; }
+
+/* Selección múltiple */
+.wall[data-selecting] .miniatura[data-selected] .miniatura-sheet { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wall[data-selecting] .miniatura[data-group] { opacity: .5; }
+.wall[data-selecting] .miniatura-band .check { margin-right: 6px; pointer-events: none; }
+.selection-bar { position: fixed; z-index: 20; bottom: 26px; align-items: center; padding: 8px 10px 8px 18px; animation: notice-in 220ms var(--ease); }
+.selection-bar .button { margin-right: 6px; }
+.board-hint { align-self: center; font-size: 0.8125rem; font-weight: 500; white-space: nowrap; }
+body:has(.selection-bar) .notices { bottom: 92px; }
+
+/* Cabecera de un grupo */
+.group-title { min-width: 80px; max-width: 34rem; height: 2.25rem; flex: 1; padding: 0 10px; border: 0; border-radius: var(--radius-m); outline: 0; background: none; font-size: 0.9375rem; font-weight: 600; text-overflow: ellipsis; }
+.group-title:hover { background: color-mix(in oklab, var(--window), var(--text) 6%); }
+.group-title:focus { background: var(--well); box-shadow: inset 0 0 0 2px var(--accent); }
+.group-title::placeholder { color: var(--muted); opacity: 1; }
+.segmented { display: flex; flex: none; gap: 2px; padding: 3px; border-radius: 11px; background: color-mix(in oklab, var(--window), var(--text) 9%); }
+.segmented button { display: inline-flex; height: 1.875rem; align-items: center; gap: 7px; padding: 0 11px; border-radius: 8px; color: var(--muted); font-size: 0.75rem; font-weight: 500; transition: background var(--fast), color var(--fast); }
+.segmented button:hover { color: var(--text); }
+.segmented button[aria-pressed="true"] { background: var(--raised); box-shadow: var(--edge), var(--shadow-1); color: var(--text); }
+.segmented button:focus-visible { box-shadow: var(--focus); }
+.group-add { margin: 0 4px; }
+.group-body { position: relative; display: flex; min-height: 0; flex: 1; }
+.group-empty { margin: auto; padding: 24px; }
+
+/* Cuaderno */
+.stack { display: flex; min-width: 0; flex: 1; }
+.indice { display: flex; width: 232px; flex: none; flex-direction: column; box-shadow: 1px 0 var(--hairline); }
+.indice-title { display: flex; flex: none; align-items: center; justify-content: space-between; margin: 0; padding: 14px 17px 2px; font-size: 0.8125rem; font-weight: 600; }
+.indice-title span { color: var(--muted); font-size: 0.6875rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.indice ol { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 1px; overflow-y: auto; margin: 0; padding: 10px 8px; list-style: none; }
+.indice .note-row { width: 100%; }
+.indice-number { width: 1.125rem; flex: none; color: var(--muted); font-size: 0.6875rem; text-align: right; font-variant-numeric: tabular-nums; }
+.indice-order { display: flex; justify-content: center; gap: 4px; padding: 8px; box-shadow: 0 -1px var(--hairline); }
+.stack-stage { --behind: var(--page); position: relative; display: flex; min-width: 0; flex: 1; flex-direction: column; align-items: center; padding: 26px 30px 30px; background-color: var(--page); background-image: var(--grain), linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: auto, 28px 28px, 28px 28px; }
+.stack-page { display: flex; width: min(54rem, 100%); min-height: 0; flex: 1; }
+.stack-page[data-direction="next"] { animation: page-next 260ms var(--ease); }
+.stack-page[data-direction="previous"] { animation: page-previous 260ms var(--ease); }
+/* Lo que queda por leer se ve debajo, como un taco que mengua */
+.stack-stage[data-depth="1"] .sheet { box-shadow: var(--edge), 5px 6px 0 -1px color-mix(in oklab, var(--paper), #000 14%), var(--shadow-2); }
+.stack-stage[data-depth="2"] .sheet { box-shadow: var(--edge), 5px 6px 0 -1px color-mix(in oklab, var(--paper), #000 14%), 10px 12px 0 -2px color-mix(in oklab, var(--paper), #000 26%), var(--shadow-2); }
+.stack-bar { align-items: center; }
+.stack-stage .sheet-column { padding-bottom: 110px; }
+.stack-stage .is-static { cursor: default; }
+.stack-stage .sheet-scroll { cursor: default; }
+.tool-count { min-width: 3.75rem; align-self: center; font-size: 0.75rem; font-weight: 500; text-align: center; font-variant-numeric: tabular-nums; }
+.is-static .note-content li[data-checked] input { cursor: default; opacity: 1; }
+/* Mismas medidas que el campo editable, para que las capas no se desplacen respecto al texto */
+:is(.is-static .tag-field, .tag-field.is-fixed) .tag { padding: 6px 9px; }
+:is(.is-static .tag-field, .tag-field.is-fixed)::after { width: 130px; height: 26px; content: ""; }
+
+/* Pizarra. Las medidas van en píxeles porque el conjunto se amplía con el zoom. */
+.pizarra { --behind: var(--page); position: relative; min-width: 0; flex: 1; overflow: hidden; background-color: var(--page); background-image: radial-gradient(color-mix(in srgb, var(--muted) 34%, transparent) 1px, transparent 1.5px); cursor: grab; touch-action: none; }
+.pizarra:active { cursor: grabbing; }
+.pizarra[data-grid] { background-image: linear-gradient(color-mix(in srgb, var(--muted) 17%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--muted) 17%, transparent) 1px, transparent 1px); }
+.pizarra-empty { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 6px; padding: 24px 24px 90px; color: var(--muted); text-align: center; pointer-events: none; }
+.pizarra-empty h2 { color: var(--text); font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; }
+.pizarra-empty p { max-width: 42ch; }
+/* Marco: solo la cabecera y la esquina reciben el puntero, para poder desplazar el lienzo desde dentro */
+.pizarra-frame { position: absolute; top: 0; left: 0; border: 1.5px solid color-mix(in srgb, var(--muted) 62%, transparent); border-radius: 14px; background: color-mix(in srgb, var(--text) 5%, transparent); pointer-events: none; }
+.pizarra-frame[data-selected] { border-color: var(--accent); }
+.pizarra-frame:focus-visible { box-shadow: var(--focus); }
+.pizarra-frame > * { pointer-events: auto; }
+.frame-head { display: flex; height: 36px; align-items: center; gap: 4px; padding: 0 10px 0 8px; border-radius: 13px 13px 0 0; background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--muted); cursor: move; user-select: none; }
+.frame-title { min-width: 0; max-width: calc(100% - 24px); overflow: hidden; padding: 3px 7px; border: 0; border-radius: 6px; outline: 0; background: none; color: var(--text); font: 600 14px/20px var(--font-ui); text-overflow: ellipsis; white-space: nowrap; }
+input.frame-title:hover { background: color-mix(in srgb, var(--text) 8%, transparent); cursor: text; }
+input.frame-title:focus { background: var(--well); box-shadow: inset 0 0 0 2px var(--accent); }
+.frame-title::placeholder { color: var(--muted); font-weight: 500; opacity: 1; }
+.frame-corner { position: absolute; right: -2px; bottom: -2px; width: 24px; height: 24px; border: solid var(--muted); border-width: 0 3px 3px 0; border-radius: 0 0 14px; cursor: nwse-resize; }
+.pizarra-frame[data-selected] .frame-corner, .frame-corner:hover { border-color: var(--accent); }
+/* Texto suelto. Su ancho y su interlineado coinciden con textArea() en core/groups.ts */
+.pizarra-text { position: absolute; top: 0; left: 0; width: max-content; max-width: 252px; padding: 4px 8px; border-radius: 6px; color: var(--text); font: 500 14px/22px var(--font-ui); cursor: move; overflow-wrap: anywhere; user-select: none; white-space: pre-wrap; }
+.pizarra-text:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }
+.pizarra-text[data-selected] { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.pizarra-text:focus-visible { box-shadow: var(--focus); }
+.pizarra-write { z-index: 4; width: 252px; border: 0; outline: 0; background: var(--well); box-shadow: inset 0 0 0 2px var(--accent); cursor: text; field-sizing: content; min-width: 190px; resize: none; user-select: text; }
+.pizarra-write:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+.pizarra-write::placeholder { color: var(--muted); opacity: 1; }
+.pizarra-guide { position: absolute; z-index: 3; top: 0; left: 0; background: var(--accent); pointer-events: none; }
+.pizarra-world { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.pizarra-world[data-moving] { will-change: transform; }
+.pizarra-item { position: absolute; top: 0; left: 0; display: flex; border-radius: 6px 6px 14px 6px; cursor: move; user-select: none; }
+.pizarra-item:focus-visible { box-shadow: var(--focus); }
+.pizarra-item:hover, .pizarra-item:focus-within { z-index: 1; }
+.pizarra-item[data-dragging] { z-index: 2; }
+.pizarra-item[data-dragging] .miniatura-sheet { box-shadow: var(--edge), var(--shadow-3); }
+.pizarra-item[data-source] { outline: 3px solid var(--accent); outline-offset: 3px; }
+.pizarra[data-linking] .pizarra-item { cursor: crosshair; }
+.pizarra-item:is(:hover, :focus-within) .miniatura-actions button, .pizarra-item:has([aria-expanded="true"]) .miniatura-actions button { opacity: 1; }
+.pizarra-card { --behind: var(--page); font-size: 13px; }
+.pizarra-card .miniatura-band { height: 32px; }
+.pizarra-card .miniatura-kind { font-size: 11px; }
+.pizarra-card .miniatura-actions button { width: 26px; height: 26px; }
+.pizarra-card .miniatura-body { overflow: hidden; padding-top: 9px; padding-bottom: 10px; }
+.pizarra-card .miniatura-title { margin-bottom: 4px; font-size: 15px; line-height: 20px; }
+.pizarra-card .miniatura-lines { font-size: 12px; line-height: 18px; }
+.pizarra-card .miniatura-media { height: 58px; margin-bottom: 4px; }
+.pizarra-card .preview-line > span { -webkit-line-clamp: 1; }
+.pizarra-links { position: absolute; top: 0; left: 0; overflow: visible; }
+.pizarra-links path { fill: none; stroke: var(--muted); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+.pizarra-links .link-line { stroke-dasharray: 7 6; }
+.pizarra-links .link-hit { stroke: transparent; stroke-width: 20; cursor: pointer; pointer-events: stroke; }
+.pizarra-links g:has(.link-hit:hover) .link-line, .pizarra-links [data-selected] .link-line { stroke: var(--accent); stroke-width: 3; }
+.pizarra-links .link-hit:focus-visible { box-shadow: none; }
+.pizarra-bar { bottom: 26px; cursor: default; }
+.pizarra-export { position: relative; overflow: hidden; background: var(--page); }
+
+/* Añadir notas a un grupo */
+.add-notes .search { margin-bottom: 8px; }
+.add-list { max-height: min(380px, 50vh); overflow-y: auto; margin: 0 -8px; }
+.add-row { display: flex; min-height: 2.5rem; align-items: center; gap: 11px; padding: 0 10px; border-radius: var(--radius-m); font-size: 0.8125rem; cursor: pointer; }
+.add-row:hover { background: var(--hover); }
+.add-row small { flex: none; color: var(--muted); font-size: 0.6875rem; }
+.add-row .check:focus-visible { box-shadow: var(--focus); }
+
+/* Índice de un grupo en la portada del PDF */
+.group-index { margin-top: 30px; padding-top: 18px; border-top: 1.5px solid var(--paper-accent); font: 400 0.9375rem/1.75rem var(--font-note); }
+.group-index h3 { font-size: 1rem; font-weight: 600; }
+.group-index ol { margin: 6px 0 0; padding-left: 24px; }
+.group-index-page { float: right; padding-left: 16px; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 900px) {
+  .segmented span { display: none; }
+  /* Al editar una página en una ventana estrecha manda la hoja; el Índice sigue en el cuaderno */
+  .workspace-body > .indice { display: none; }
+}
+@media (max-width: 720px) {
+  .stack { flex-direction: column-reverse; }
+  .indice-title { display: none; }
+  .indice { width: auto; flex-direction: row; box-shadow: 0 -1px var(--hairline); }
+  .indice ol { flex-direction: row; overflow: auto hidden; padding: 6px; }
+  .indice .note-row { max-width: 160px; }
+  .indice-order { align-items: center; padding: 0 4px; box-shadow: none; }
+  .stack-stage { min-height: 0; padding: 10px 10px 8px; }
+  .stack-stage .toolbar, .pizarra-bar { flex: none; }
+  .stack-bar { margin-top: 10px; justify-content: center; }
+  .pizarra-bar { position: absolute; bottom: 12px; width: max-content; transform: translateX(-50%); }
+  .pizarra-bar { gap: 4px; padding-inline: 4px; }
+  .pizarra-bar .tool-count { display: none; }
+  .pizarra-bar .tool-label { display: none; }
+  .pizarra-bar .tool-set { gap: 0; }
+  .pizarra-bar .tool-set + .tool-set { padding-left: 4px; }
+  .pizarra-bar .tool { width: 1.9rem; min-width: 0; padding: 0; justify-content: center; }
+  .pizarra-bar .tool-wide:not(:has(.tool-label)) { width: auto; padding: 0 8px; }
+  .mapa-box { right: 8px; bottom: 66px; padding: 4px; }
+  .mapa-box .mapa { width: 112px; height: 76px; }
+  .group-add { margin: 0; padding: 0 9px; }
+  .workspace-bar .button-label { display: none; }
+  .group-title { min-width: 40px; padding: 0 6px; }
+  .workspace:has(.group-body) .workspace-actions .icon-button { width: 2rem; }
+  .selection-bar { bottom: 72px; width: max-content; max-width: calc(100% - 16px); transform: translateX(-50%); }
+  .selection-bar .board-hint { display: none; }
+}

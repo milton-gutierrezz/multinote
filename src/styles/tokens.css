@@ -1,0 +1,95 @@
+/* Elevación en capas, modo oscuro, de atrás hacia delante. Cada salto se nota sin ayuda de bordes. */
+:root {
+  color-scheme: dark;
+  --strip: #1a1c1f;    /* tira de pestañas, lo más al fondo */
+  --window: #26292c;   /* fondo de ventana, barras e índice */
+  --well: #17191b;     /* huecos: campos de texto */
+  --page: #1e2123;     /* tablero y mesa del editor */
+  --surface: #31353a;  /* piezas apoyadas: botones */
+  --raised: #393e43;   /* lo que flota: menús, diálogos, avisos */
+  --hover: #444a50;
+  --line: #3a3f44;
+  --line-strong: #787f86;
+  --text: #f0ede6;
+  --muted: #bcbdbc;
+  --accent: #e7c88f;
+  --accent-hover: #f1d7a8;
+  --accent-soft: #4d4533;
+  --on-accent: #2b2110;
+  --danger: #f2ae9f;
+  --on-danger: #35130b;
+  /* Hairline: la luz llega de arriba, así que el borde superior brilla más que el inferior */
+  --hairline-top: rgb(236 240 245 / .15);
+  --hairline: rgb(236 240 245 / .08);
+  --hairline-bottom: rgb(8 10 12 / .32);
+  --edge: inset 0 1px var(--hairline-top), inset 0 0 0 1px var(--hairline), inset 0 -1px var(--hairline-bottom);
+  /* Cristal: solo barras flotantes, menús y diálogos */
+  --glass: rgb(52 57 62 / .9);
+  --glass-page: rgb(30 33 35 / .78);
+  --blur: blur(20px) saturate(1.35);
+  /* Grano de papel: ruido SVG apenas visible sobre mesas y hojas lisas */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.93 0 0 0 0 0.95 0 0 0 0 1 1.5 0 0 0 -.55'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url%28%23n%29' opacity='.055'/%3E%3C/svg%3E");
+  --shadow-1: 0 1px 1px rgb(8 10 12 / .3), 0 3px 8px -2px rgb(8 10 12 / .34);
+  --shadow-2: 0 2px 3px rgb(8 10 12 / .28), 0 12px 22px -8px rgb(8 10 12 / .55);
+  --shadow-3: 0 0 0 1px rgb(8 10 12 / .35), 0 4px 10px rgb(8 10 12 / .28), 0 22px 52px rgb(8 10 12 / .5);
+
+  /* Papelitos de la portada de arranque */
+  --boot-1: #47565c; --boot-2: #5f5546; --boot-3: #4b5a4a; --boot-4: #5c4c50; --boot-5: #4a4f66;
+
+  --grid-line: rgb(236 240 245 / .028);
+
+  --radius-s: 6px;
+  --radius-m: 9px;
+  --radius-l: 13px;
+  --radius-xl: 18px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --fast: 130ms;
+  --medium: 240ms;
+  --slow: 340ms;
+  --focus: 0 0 0 2px var(--page), 0 0 0 4.5px var(--focus-color);
+  --focus-color: #ffe2ab;
+  --font-ui: "Poppins", "Segoe UI", system-ui, sans-serif;
+}
+
+/* Modo claro: hueso y papel cálido, sin blanco puro */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --strip: #d9d1c2;
+  --window: #e8e1d5;
+  --well: #fcf9f2;
+  --page: #f6f2e9;
+  --surface: #ebe5d9;
+  --raised: #fcf9f2;
+  --hover: #e0d9cb;
+  --line: #d8d0c1;
+  --line-strong: #857e72;
+  --text: #262a2e;
+  --muted: #545148;
+  --accent: #3d5369;
+  --accent-hover: #2f4357;
+  --accent-soft: #cdd8e0;
+  --on-accent: #f6f8fa;
+  --danger: #97331f;
+  --on-danger: #fdf3ee;
+  --focus-color: #1f4468;
+  --hairline-top: rgb(255 253 247 / .85);
+  --hairline: rgb(62 60 52 / .11);
+  --hairline-bottom: rgb(62 60 52 / .16);
+  --grid-line: rgb(62 60 52 / .045);
+  --glass: rgb(252 249 242 / .86);
+  --glass-page: rgb(246 242 233 / .78);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.27 0 0 0 0 0.15 1.5 0 0 0 -.55'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url%28%23n%29' opacity='.1'/%3E%3C/svg%3E");
+  --boot-1: #c3dbdf; --boot-2: #f3dcae; --boot-3: #cfe0bd; --boot-4: #f2cfc3; --boot-5: #d3d5ee;
+  --shadow-1: 0 1px 2px rgb(70 58 40 / .15), 0 4px 9px -3px rgb(70 58 40 / .15);
+  --shadow-2: 0 2px 3px rgb(70 58 40 / .13), 0 12px 22px -8px rgb(70 58 40 / .3);
+  --shadow-3: 0 0 0 1px rgb(70 58 40 / .1), 0 4px 10px rgb(70 58 40 / .12), 0 22px 52px rgb(70 58 40 / .26);
+}
+
+/* Sin desenfoque disponible, o si se pide menos transparencia, el cristal es opaco */
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass: var(--raised); --glass-page: var(--page); --blur: none; }
+}
+
+@media (prefers-contrast: more) {
+  :root { --muted: var(--text); --line: var(--line-strong); --hairline: var(--line-strong); --glass: var(--raised); --glass-page: var(--page); --blur: none; }
+}

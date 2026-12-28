@@ -1,0 +1,82 @@
+/* Capas de la hoja. Cada una es un SVG del ancho de la hoja (54rem como mucho), centrado como el texto. */
+.layer { position: absolute; top: 0; left: 50%; display: block; width: min(100%, 54rem); height: auto; overflow: visible; transform: translateX(-50%); pointer-events: none; }
+.layer-sticker { cursor: grab; pointer-events: auto; }
+.layer-sticker:active { cursor: grabbing; }
+
+/* Marco de la pegatina elegida: va por encima de todo para poder mover también las que están detrás */
+.layer-frame { z-index: 1000; }
+.layer-frame g { outline: 0; }
+.layer-frame g > * { pointer-events: auto; vector-effect: non-scaling-stroke; }
+.frame-box { fill: transparent; stroke: var(--paper-accent); stroke-width: 1.5px; stroke-dasharray: 5 4; cursor: grab; }
+.frame-box:active { cursor: grabbing; }
+.layer-frame g:focus-visible .frame-box { stroke: var(--paper-text); stroke-width: 2.5px; stroke-dasharray: none; }
+.frame-stem { stroke: var(--paper-accent); stroke-width: 1.5px; }
+.frame-handle { fill: var(--paper); stroke: var(--paper-accent); stroke-width: 2px; }
+.frame-handle:hover { fill: var(--paper-accent); }
+.frame-rotate { cursor: grab; }
+.frame-resize { cursor: nwse-resize; }
+
+/* Superficie de dibujo */
+.ink-surface { position: absolute; z-index: 1001; inset: 0; overflow: visible; cursor: crosshair; touch-action: none; user-select: none; }
+.ink-surface[data-tool="eraser"] { cursor: cell; }
+.stage[data-inking] .sheet { box-shadow: var(--edge), 0 0 0 2px var(--accent), var(--shadow-2); }
+.tool-inks { gap: 9px; padding-inline: 4px; }
+.toolbar .tool-inks { padding-right: 4px; }
+.tool-done { color: var(--accent); font-weight: 600; }
+
+/* Orden de la capa elegida, junto al borde superior de la hoja */
+.layer-bar { top: 30px; bottom: auto; flex-wrap: nowrap; }
+
+/* Panel de orden de capas */
+.layers-panel { position: absolute; z-index: 4; top: 14px; right: 14px; display: flex; width: 268px; max-height: calc(100% - 120px); flex-direction: column; gap: 10px; padding: 10px 12px 12px; border-radius: var(--radius-l); background: var(--glass); box-shadow: var(--edge), var(--shadow-3); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); animation: slide-left 200ms var(--ease); }
+.layers-panel header { display: flex; align-items: center; justify-content: space-between; margin-right: -4px; }
+.layers-panel h2 { font-size: 0.8125rem; font-weight: 600; }
+.layers-panel .hint { padding: 0 2px; font-size: 0.75rem; }
+.layers-panel .icon-button:hover, .layers-panel .button:hover { background: var(--hover); }
+.layer-moves { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.layer-moves button { display: flex; min-height: 1.875rem; align-items: center; gap: 6px; padding: 0 7px; border-radius: var(--radius-s); background: color-mix(in srgb, var(--text) 7%, transparent); font-size: 0.6875rem; font-weight: 500; text-align: left; transition: background var(--fast); }
+.layer-moves button:hover:not(:disabled) { background: var(--hover); }
+.layer-list { display: flex; min-height: 0; flex-direction: column; gap: 2px; overflow-y: auto; margin: 0 -6px; padding: 2px 6px; list-style: none; }
+.layer-list li { display: flex; flex: none; align-items: center; border-radius: var(--radius-m); }
+.layer-list li:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }
+.layer-list li[data-active] { background: var(--accent-soft); }
+.layer-row { display: flex; min-width: 0; flex: 1; align-items: center; gap: 10px; padding: 5px 6px; border-radius: var(--radius-m); font-size: 0.75rem; font-weight: 500; line-height: 1.3; text-align: left; }
+.layer-row small { display: block; color: var(--muted); font-size: 0.6875rem; font-weight: 400; }
+.layer-list li[data-active] small { color: inherit; }
+.layer-thumb { display: grid; width: 38px; height: 38px; flex: none; place-items: center; overflow: hidden; border-radius: 6px; box-shadow: var(--edge); }
+.layer-thumb > svg:not(.lucide) { width: 32px; height: 32px; }
+
+/* Paleta de pegatinas */
+.popover-art { width: 272px; }
+.art-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 0 4px 4px; }
+.art-grid button { display: grid; height: 58px; place-items: center; border-radius: var(--radius-m); transition: background var(--fast), transform var(--fast) var(--ease); }
+.art-grid button:hover, .art-grid button:focus-visible { background: var(--hover); }
+.art-grid button:active { transform: scale(.94); }
+.art-grid svg { width: 46px; height: 46px; }
+/* Los sellos son tinta: necesitan papel debajo para leerse */
+.art-grid[data-group="sellos"] { gap: 6px; }
+.art-grid[data-group="sellos"] button { background: #ece4d5; }
+.art-grid[data-group="sellos"] button:hover { background: #fbf6ea; }
+.popover-art section + section .menu-heading { padding-top: 6px; }
+
+@media (max-width: 720px) {
+  .layers-panel { top: auto; right: 8px; bottom: 60px; left: 8px; width: auto; max-height: 56%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-grid button:active { transform: none; }
+}
+
+/* Captura: hoja completa, sin marco, sin animaciones y con los adornos dentro del borde */
+.export-host { --grain: none; position: fixed; z-index: -1; top: 0; left: -200vw; --behind: var(--page); background: var(--page); color: var(--text); font: 400 0.875rem/1.5 var(--font-ui); -webkit-font-smoothing: antialiased; }
+.export-host *, .export-host *::before, .export-host *::after { animation: none !important; transition: none !important; }
+.export-host .sheet { width: 100%; border-radius: 0; box-shadow: none; }
+.export-host .sheet-scroll { overflow: visible; }
+.export-host .sheet-page { min-height: calc(54rem * var(--art, 0)); overflow: clip; }
+.export-host .sheet-column { padding-bottom: 72px; }
+.export-host .note-content { min-height: 0; }
+.export-host .sheet.heading-band::before { border-radius: 0; }
+.export-host .sheet.trim-tape::after { top: 2px; }
+.export-host .sheet.trim-clip::after { top: 2px; }
+/* A distancia fija, para que los agujeros sigan de una página a otra */
+.export-host .sheet.trim-holes::after { inset-block: 0; background-repeat: repeat-y; }
+.export-blank > .sheet { height: 100%; }

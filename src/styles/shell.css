@@ -1,0 +1,58 @@
+/* Ventana: tira de pestañas arriba y la vista debajo */
+.shell { display: flex; height: 100dvh; flex-direction: column; background: var(--window); }
+.shell > :is(.notebook, .workspace) { min-height: 0; flex: 1; }
+
+/* Pestañas */
+.tab-strip { display: flex; height: 2.5rem; flex: none; align-items: center; gap: 2px; padding: 0 8px; background: var(--strip); }
+.tab-strip > .icon-button { width: 2rem; height: 2rem; }
+.tab-strip .icon-button:hover { background: color-mix(in oklab, var(--strip), var(--text) 11%); }
+.tab-list { display: flex; min-width: 0; align-self: stretch; align-items: flex-end; gap: 2px; overflow: auto hidden; padding: 5px 4px 0; scrollbar-width: none; }
+.tab { position: relative; display: flex; min-width: 6.5rem; max-width: 13rem; height: 100%; flex: 0 1 auto; align-items: center; padding-right: 4px; border-radius: 9px 9px 0 0; color: var(--muted); transition: background var(--fast), color var(--fast); animation: tab-in 180ms var(--ease); }
+.tab:hover { background: color-mix(in oklab, var(--strip), var(--text) 7%); color: var(--text); }
+.tab:has([aria-current]) { flex-shrink: 0; background: var(--window); box-shadow: inset 0 1px var(--hairline-top), inset 1px 0 var(--hairline), inset -1px 0 var(--hairline); color: var(--text); }
+.tab-open { display: flex; min-width: 0; height: 100%; flex: 1 1 auto; align-items: center; gap: 8px; padding: 0 6px 0 11px; border-radius: inherit; font-size: 0.75rem; font-weight: 500; text-align: left; }
+.tab-open:focus-visible, .tab-action:focus-visible { box-shadow: inset 0 0 0 2px var(--focus-color); }
+.tab-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab-home { min-width: 0; flex-shrink: 0; padding-right: 6px; }
+.tab-action { display: grid; width: 1.5rem; height: 1.5rem; flex: none; place-items: center; border-radius: var(--radius-s); color: var(--muted); opacity: 0; transition: opacity var(--fast), background var(--fast); }
+.tab-action:hover { background: color-mix(in srgb, var(--text) 14%, transparent); color: var(--text); }
+.tab:is(:hover, :focus-within) .tab-action, .tab:has([aria-current]) .tab-action, .tab[data-pinned] .tab-pin { opacity: 1; }
+.tab-pin .pin-on { fill: currentColor; }
+.tab-pin .pin-off, .tab-pin:hover .pin-on { display: none; }
+.tab-pin:hover .pin-off { display: block; }
+
+.tab-strip > .strip-end { margin-left: auto; }
+
+/* Explorador: cajón superpuesto, no empuja el lienzo */
+.modal.drawer { width: min(360px, 100vw - 44px); height: 100dvh; max-height: none; margin: 0 auto 0 0; padding: 0; overflow: hidden; border-radius: 0 var(--radius-xl) var(--radius-xl) 0; }
+.modal.drawer[open] { animation: drawer-in 240ms var(--ease); }
+.drawer-body { display: flex; height: 100%; flex-direction: column; gap: 10px; padding: 12px 12px 0 16px; }
+.drawer .modal-header { margin-bottom: 0; }
+.drawer .search { flex: none; }
+.drawer .segmented button { flex: 1; justify-content: center; }
+.note-list { display: flex; min-height: 0; flex: 1; flex-direction: column; overflow-y: auto; margin: 0 -8px; padding: 2px 4px 16px; }
+.note-section { display: flex; flex-direction: column; gap: 1px; }
+.note-row { display: flex; min-height: 2.375rem; flex: none; align-items: center; gap: 9px; padding: 0 9px; border-radius: var(--radius-s); color: var(--muted); font-size: 0.8125rem; text-align: left; transition: background var(--fast), color var(--fast); }
+.note-row:hover { background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text); }
+.note-row[aria-current] { background: color-mix(in srgb, var(--text) 12%, transparent); color: var(--text); font-weight: 500; }
+.note-row-chip { width: 9px; height: 11px; flex: none; border-radius: 2px 2px 4px 2px; }
+.note-row-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note-row :is(time, small) { flex: none; color: var(--muted); font-size: 0.6875rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+/* Con miles de notas, lo que no se ve no se calcula */
+.drawer .note-row { content-visibility: auto; contain-intrinsic-size: auto 2.375rem; }
+.drawer .note-row:focus-visible { box-shadow: inset 0 0 0 2px var(--focus-color); }
+
+@media (max-width: 720px) {
+  .tab-strip { height: 2.75rem; padding: 0 4px; }
+  .tab-strip > .icon-button { width: 2.25rem; height: 2.25rem; }
+  .tab-home .tab-title { display: none; }
+  .tab { min-width: 5.5rem; max-width: 10rem; }
+  .tab-home { min-width: 0; }
+}
+@media (hover: none) {
+  .tab-action { opacity: 1; }
+}
+/* Si falta sitio, los botones ocultos ceden su hueco al título antes de recortarlo */
+@media (hover: hover) {
+  .tab:not(:hover, :focus-within, [data-pinned], :has([aria-current])) .tab-action { min-width: 0; flex-shrink: 1000; overflow: hidden; }
+}

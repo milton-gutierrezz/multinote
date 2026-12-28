@@ -1,0 +1,29 @@
+[package]
+name = "notas-local"
+version = "0.8.1"
+description = "Multinote"
+authors = ["Milton Gutierrez"]
+edition = "2021"
+
+[lib]
+name = "notas_local_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-single-instance = "2"
+
+# Binario final: pequeño y sin símbolos
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,48 @@
+/* Papel: base común de miniaturas, blocs, hoja del editor y muestras.
+   --behind es el color que se ve a través de dobleces y perforaciones; lo fija cada contenedor. */
+.paper { --washi: color-mix(in oklab, #ead3a8, var(--paper-accent) 10%); --band: color-mix(in oklab, var(--paper), var(--paper-accent) 13%); --rule: color-mix(in srgb, var(--paper-accent) 15%, transparent); background-color: var(--paper); color: var(--paper-text); }
+.paper-dark, .popover, .choice, .toolbar { --ink-cian: #95d2dc; --ink-ocre: #f2c088; --ink-coral: #f8b8aa; --ink-musgo: #b7d99a; --ink-tinta: #b6c9f3; --ink-ciruela: #ecb6cf; --mark-ocre: #75551f; --mark-musgo: #426338; --mark-cian: #285d69; --mark-coral: #7d4135; }
+.paper-light, :root[data-theme="light"] :is(.popover, .choice, .toolbar) { --ink-cian: #115461; --ink-ocre: #6f4108; --ink-coral: #8b2a18; --ink-musgo: #335415; --ink-tinta: #2d4a96; --ink-ciruela: #822c57; --mark-ocre: #f5d27f; --mark-musgo: #bcdd9b; --mark-cian: #a0d8e1; --mark-coral: #f6b4a3; }
+
+/* Tramas */
+.texture-lines { background-image: linear-gradient(transparent calc(100% - 1px), var(--rule) 0); background-size: 100% 28px; }
+.texture-grid { background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px); background-size: 22px 22px; }
+.texture-dots { background-image: radial-gradient(color-mix(in srgb, var(--paper-accent) 34%, transparent) 1px, transparent 1.5px); background-size: 18px 18px; }
+.texture-aged { background-image: url("./paper-grain.webp"), radial-gradient(130% 120% at 45% 40%, transparent 55%, color-mix(in srgb, #7a4a14 26%, transparent)); background-size: 192px 192px, 100% 100%; }
+
+/* Letras */
+.font-sans { --font-note: "Poppins", "Segoe UI", system-ui, sans-serif; }
+.font-serif { --font-note: "Literata", Georgia, "Noto Serif", serif; }
+.font-hand { --font-note: "Shantell Sans", "Segoe Print", cursive; }
+.font-mono { --font-note: Consolas, "Cascadia Mono", "Roboto Mono", monospace; }
+
+.drawing-thumb path, .drawing-node path, .drawing-canvas path, .ink path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Cinta: washi translúcida con los extremos rasgados */
+.trim-tape.miniatura-sheet::before, .trim-tape.sheet::after { position: absolute; z-index: 1; width: 82px; height: 21px; background: repeating-linear-gradient(115deg, var(--washi) 0 7px, color-mix(in oklab, var(--washi), var(--paper-accent) 26%) 7px 10px); box-shadow: inset 0 1px rgb(255 255 255 / .3); clip-path: polygon(0 0, 3% 12%, 0 25%, 4% 38%, 0 50%, 3% 63%, 0 76%, 4% 88%, 0 100%, 100% 100%, 97% 88%, 100% 75%, 96% 62%, 100% 50%, 97% 37%, 100% 24%, 96% 12%, 100% 0); opacity: .9; pointer-events: none; }
+
+/* Sellos de goma: contorno irregular y un leve giro */
+[data-badge] { --badge: var(--ink-cian); display: inline-block; margin: 0 2px; padding: 1px 9px; border: 2px solid var(--badge); border-radius: 5px 8px 6px 9px / 8px 5px 9px 6px; color: var(--badge); font: 600 0.75rem/1.125rem var(--font-ui); letter-spacing: .02em; transform: rotate(-2deg); white-space: nowrap; }
+[data-badge="urgente"], [data-badge="importante"] { --badge: var(--ink-coral); }
+[data-badge="pendiente"] { --badge: var(--ink-ocre); }
+[data-badge="aprobado"] { --badge: var(--ink-musgo); transform: rotate(2deg); }
+[data-badge="revisar"] { --badge: var(--ink-ciruela); transform: rotate(1.5deg); }
+
+/* Pegatinas: silueta por máscara, toman el acento del papel */
+[data-sticker] { --shape: none; display: inline-block; width: 1.35em; height: 1.35em; background: var(--paper-accent, currentColor); vertical-align: -.28em; -webkit-mask: var(--shape) center / contain no-repeat; mask: var(--shape) center / contain no-repeat; }
+[data-sticker="estrella"] { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.8 6 6.6.8-4.9 4.5 1.3 6.5L12 17.2l-5.8 3.2 1.3-6.5L2.6 9.4l6.6-.8z' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+[data-sticker="corazon"] { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5C5 15.6 2.6 12 2.6 8.6 2.6 5.8 4.7 4 7.1 4c2 0 3.8 1.1 4.9 3 1.100-1.900 2.900-3 4.900-3 2.400 0 4.500 1.800 4.500 4.600 0 3.400-2.400 7-9.400 11.900z'/%3E%3C/svg%3E"); }
+[data-sticker="flecha"] { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.500 15.500C6 8 12 6.500 20 9.500M14.500 4.500l6 5-5.500 6' fill='none' stroke='%23000' stroke-width='2.800' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+[data-sticker="visto"] { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.500 13l5.500 6L20.500 5' fill='none' stroke='%23000' stroke-width='3.600' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+[data-sticker="rayo"] { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.500 2.500L4.500 14h6l-1 7.500 9-11.500h-6z' stroke='%23000' stroke-width='1.600' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+[data-sticker="bandera"] { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 21.500V3.500' stroke='%23000' stroke-width='2.600' stroke-linecap='round'/%3E%3Cpath d='M5 4h14.500l-3.500 5 3.500 5H5z' stroke='%23000' stroke-width='1.400' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+[data-sticker="pregunta"] { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 8c0-3 2.200-4.800 5-4.800S17 5 17 7.700c0 3.600-5 3.800-5 7.300M12 20.500v.01' fill='none' stroke='%23000' stroke-width='3.400' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+[data-sticker="destello"] { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2c.800 6.300 3.700 9.200 10 10-6.300.800-9.200 3.700-10 10-.800-6.300-3.700-9.200-10-10 6.300-.800 9.200-3.700 10-10z'/%3E%3C/svg%3E"); }
+[data-sticker="sol"] { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4.2' fill='%23000'/%3E%3Cpath d='M12 2v2.600M12 19.400V22M2 12h2.600M19.400 12H22M5 5l1.800 1.800M17.200 17.200L19 19M19 5l-1.800 1.800M6.800 17.200L5 19'/%3E%3C/g%3E%3C/svg%3E"); }
+[data-sticker="luna"] { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23000' stroke-width='1.600' stroke-linejoin='round'%3E%3Cpath d='M20.500 14.500A9 9 0 0 1 9.500 3.500a9 9 0 1 0 11 11z'/%3E%3C/g%3E%3C/svg%3E"); }
+[data-sticker="hoja"] { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20C3 9 9 3.500 20.500 3.500 20.500 15 15 21 6.500 18.500M4 21c2-6 5.500-9 10-11.500'/%3E%3C/g%3E%3C/svg%3E"); }
+[data-sticker="taza"] { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h12v6.500a4.500 4.500 0 0 1-4.500 4.500h-3A4.500 4.500 0 0 1 4 15.500zM16 10.500h1.800a2.700 2.700 0 0 1 0 5.400H16M8 2.500v2.800M12 2.500v2.800'/%3E%3C/g%3E%3C/svg%3E"); }
+[data-sticker="lapiz"] { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1.200-5L16.500 3.700a2 2 0 0 1 2.800 0l1 1a2 2 0 0 1 0 2.800L9 18.800zM14 6.500l3.500 3.500'/%3E%3C/g%3E%3C/svg%3E"); }
+[data-sticker="foco"] { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 17.500c0-2.500-3-3.800-3-7.500a6 6 0 0 1 12 0c0 3.700-3 5-3 7.500zM10 21.500h4'/%3E%3C/g%3E%3C/svg%3E"); }
+[data-sticker="chincheta"] { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.500 3h7M9.500 3v6L6 13.500h12L14.500 9V3M12 13.500V21.500'/%3E%3C/g%3E%3C/svg%3E"); }
+[data-sticker="ojo"] { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12c5-8 15-8 20 0-5 8-15 8-20 0z'/%3E%3Ccircle cx='12' cy='12' r='2.800' fill='%23000'/%3E%3C/g%3E%3C/svg%3E"); }

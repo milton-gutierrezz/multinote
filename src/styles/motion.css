@@ -1,0 +1,34 @@
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(.86); } }
+@keyframes pin-in { from { transform: translateY(-7px) rotate(18deg); } }
+@keyframes card-in { from { opacity: 0; transform: translateY(18px) rotate(-1.2deg); } }
+@keyframes page-in { from { opacity: 0; transform: translateX(14px); } }
+@keyframes popover-in { from { opacity: 0; transform: scale(.96); } }
+@keyframes modal-in { from { opacity: 0; transform: translateY(14px) scale(.975); } }
+@keyframes notice-in { from { opacity: 0; transform: translateY(16px); } }
+@keyframes slide-right { from { opacity: 0; transform: translateX(-18px); } }
+@keyframes slide-left { from { opacity: 0; transform: translateX(18px); } }
+
+@keyframes boot-deal { from { opacity: 0; transform: translateY(-30px) rotate(-7deg) scale(1.12); } }
+@keyframes boot-panel { from { opacity: 0; transform: translateY(14px) scale(.95); } }
+@keyframes boot-word { from { opacity: 0; transform: translateY(8px); } }
+@keyframes drawer-in { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes tab-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes page-next { from { opacity: 0; transform: translateX(34px) rotate(.8deg); } }
+@keyframes page-previous { from { opacity: 0; transform: translateX(-34px) rotate(-.8deg); } }
+
+/* La miniatura (o el bloc) se convierte en la hoja del editor, y vuelve a su sitio */
+[data-transition="open"] .sheet, [data-transition="close"] .sheet { view-transition-name: note-sheet; }
+[data-transition] :is(.tab, .style-panel, .notice, .toolbar, .page-content, .is-entering, .stack-page, .layers-panel, .manual) { animation: none; }
+::view-transition-group(note-sheet) { overflow: clip; border-radius: 5px 5px 20px 5px; animation-duration: 380ms; animation-timing-function: cubic-bezier(.3, .85, .25, 1); }
+::view-transition-old(note-sheet), ::view-transition-new(note-sheet) { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; animation-duration: 240ms; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  :is(.miniatura, .pad):is(:hover, :active) :is(.miniatura-sheet, .pad-sheet), .wall[data-compact] .miniatura:hover .miniatura-sheet, .side-tab:hover, .paper-swatch:hover, .swatch:hover, .sample:hover .sample-sheet, :is(.button, .icon-button, .tool, .choice):active { transform: none !important; }
+  .wall[data-settled] .miniatura { transition: none; }
+  .boot-grid i { rotate: none; }
+}
